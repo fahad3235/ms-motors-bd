@@ -1,0 +1,5 @@
+# Netlify Redirects and Serverless Functions
+/api/bookings       /.netlify/functions/bookings    200
+/api/bookings/*     /.netlify/functions/bookings    200
+/admin              /admin.html                     200
+/home               /index.html                     200

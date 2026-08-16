@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary SEO Metadata -->
+  <title>M S Motors BD | Multi-Brand Superbike Precision Workshop & Genuine Parts Centre</title>
+  <meta name="description" content="Dhaka's premier multi-brand motorcycle engineering center. Computerized ECU diagnostic tuning, master engine overhauls, suspension revalving, 9H ceramic detailing, and 100% genuine OEM imported parts.">
+  <meta name="keywords" content="M S Motors BD, motorcycle service Dhaka, superbike workshop Mirpur, bike genuine parts Bangladesh, ECU tuning Dhaka, motorcycle diagnostic scan, Yamaha R15 service, Kawasaki Ninja Bangladesh, Ducati service Dhaka">
+  <meta name="author" content="M S Motors BD">
+  <meta name="robots" content="index, follow">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.facebook.com/msmotorsbd">
+  <meta property="og:title" content="M S Motors BD | Multi-Brand Motorcycle Service & Genuine Parts">
+  <meta property="og:description" content="A multi-brand bike service and genuine parts centre in Mirpur, Dhaka. Computerized diagnostics, master rebuilds & genuine performance parts.">
+  <meta property="og:image" content="assets/hero_superbike.jpg">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="M S Motors BD | Precision Motorcycle Engineering">
+  <meta name="twitter:description" content="Top-tier motorcycle diagnostics, tuning, and genuine parts in Dhaka.">
+  <meta name="twitter:image" content="assets/hero_superbike.jpg">
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "M S Motors bd",
+    "image": "assets/hero_superbike.jpg",
+    "description": "Multi-brand motorcycle precision workshop and genuine parts center in Mirpur-2, Dhaka. Open 7 days a week.",
+    "telephone": "+8801975-723538",
+    "email": "shahin.msmotors@gmail.com",
+    "founder": {
+      "@type": "Person",
+      "name": "Shahin"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "252 Mirpur-2",
+      "addressLocality": "Dhaka",
+      "addressCountry": "BD"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "23.8071",
+      "longitude": "90.3686"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "10:00",
+      "closes": "21:30"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "450"
+    },
+    "priceRange": "$$"
+  }
+  </script>
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Master Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Particle Accelerator Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="content-wrapper">
+
+    <!-- ==========================================================================
+         TOP NAVIGATION & TELEMETRY HUD
+         ========================================================================== -->
+    <header class="site-header">
+      <div class="container header-container">
+        <a href="#" class="brand-logo" id="main-brand-logo">
+          <div class="logo-symbol">MS</div>
+          <div class="brand-info">
+            <span class="brand-name">M S MOTORS <span class="highlight">BD</span></span>
+            <span class="brand-tagline">PRECISION WORKSHOP & PARTS</span>
+          </div>
+        </a>
+
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#scanner" class="nav-link"><span class="num">01</span>ECU Scanner</a></li>
+            <li><a href="#services" class="nav-link"><span class="num">02</span>Engineering</a></li>
+            <li><a href="#estimator" class="nav-link"><span class="num">03</span>Estimator</a></li>
+            <li><a href="#restoration" class="nav-link"><span class="num">04</span>Restoration</a></li>
+            <li><a href="#parts" class="nav-link"><span class="num">05</span>Parts Vault</a></li>
+            <li><a href="#live-bays" class="nav-link"><span class="num">06</span>Live Bays</a></li>
+            <li><a href="#location" class="nav-link"><span class="num">07</span>Location</a></li>
+            <li class="mobile-only-action" style="margin-top: 10px; width: 100%;">
+              <a href="#booking" class="btn btn-primary open-booking-modal" style="width: 100%; justify-content: center;">
+                <span>⚡ BOOK WORKSHOP BAY</span>
+              </a>
+            </li>
+            <li class="mobile-only-action" style="width: 100%;">
+              <a href="admin.html" class="btn btn-ghost" style="width: 100%; justify-content: center;">
+                <span>🔒 OPERATOR COMMAND CENTER</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a href="tel:01975723538" class="btn btn-secondary btn-sm" title="Direct Workshop Helpline" style="display: inline-flex; align-items: center; gap: 6px;">
+            <span>📞 01975-723538</span>
+          </a>
+
+          <button class="sound-toggle-btn" id="sound-toggle-btn" title="Toggle High-Tech Audio FX" aria-label="Toggle Sound Effects">
+            <div class="sound-waves">
+              <span class="sound-bar"></span>
+              <span class="sound-bar"></span>
+              <span class="sound-bar"></span>
+              <span class="sound-bar"></span>
+            </div>
+          </button>
+
+          <a href="admin.html" class="btn btn-ghost btn-sm" title="Workshop Operator Command Center">
+            <span>🔒 ADMIN</span>
+          </a>
+
+          <a href="#booking" class="btn btn-primary btn-sm open-booking-modal" id="nav-book-btn">
+            <span>⚡ BOOK BAY</span>
+          </a>
+
+          <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==========================================================================
+         HERO SECTION - KINETIC INTRO
+         ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <div class="hero-content">
+            <div class="hero-tag">
+              <span class="pulse-dot"></span>
+              <span>MIRPUR-2 HUB · OPEN 7 DAYS A WEEK · 6 BAYS ONLINE</span>
+            </div>
+
+            <h1 class="hero-title">
+              PRECISION <br>
+              <span class="text-gradient-amber">MOTORCYCLE</span> <br>
+              <span class="text-gradient-cyan">ENGINEERING.</span>
+            </h1>
+
+            <p class="hero-description">
+              Dhaka’s premier multi-brand motorcycle diagnostic, superbike tuning, and genuine performance parts hub in <strong>Mirpur-2</strong>. Open 7 days a week for all riders. Certified micrometer-spec engine overhauls, CAN-bus ECU remapping, and laser chassis alignment.
+            </p>
+
+            <div class="hero-cta-group">
+              <button class="btn btn-primary btn-lg open-booking-modal" id="hero-book-btn">
+                <span>RESERVE A WORKSHOP BAY</span>
+                <span>➔</span>
+              </button>
+              <a href="#scanner" class="btn btn-secondary btn-lg" id="hero-scan-btn">
+                <span>LAUNCH ECU SCANNER</span>
+              </a>
+            </div>
+
+            <div class="hero-stats-row">
+              <div class="stat-item">
+                <div class="stat-number">15,000<span class="suffix">+</span></div>
+                <div class="stat-label">Bikes Serviced & Tuned</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">99.8<span class="suffix">%</span></div>
+                <div class="stat-label">ECU Diagnostic Accuracy</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">100<span class="suffix">%</span></div>
+                <div class="stat-label">Genuine OEM Sourced</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual-wrap">
+            <div class="hero-visual-card">
+              <div class="hero-image-wrap">
+                <img src="assets/hero_superbike.jpg" alt="M S Motors BD Workshop Superbike on Lift" id="hero-superbike-img">
+                <div class="hud-overlay">
+                  <!-- Interactive Hotspots -->
+                  <div class="hud-hotspot" style="top: 48%; left: 42%;" title="Cylinder Head & Valve Train">
+                    <div class="hotspot-ring"></div>
+                    <span class="hotspot-tag">V-TWIN / INLINE-4 DOHC</span>
+                  </div>
+                  <div class="hud-hotspot" style="top: 65%; left: 62%;" title="Radial Monobloc Calipers">
+                    <div class="hotspot-ring"></div>
+                    <span class="hotspot-tag">BREMBO RADIAL ABS</span>
+                  </div>
+                  <div class="hud-hotspot" style="top: 32%; left: 56%;" title="32-Bit Dual Core ECU">
+                    <div class="hotspot-ring"></div>
+                    <span class="hotspot-tag">CAN-BUS EFI LINK</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-telemetry-badge">
+                <div class="telemetry-row">
+                  <span class="telemetry-label">// DYNO CALIBRATION</span>
+                  <span class="telemetry-value">9,200 RPM STAGE-2</span>
+                </div>
+                <div class="telemetry-row">
+                  <span class="telemetry-label">// O2 SENSOR LAMBDA</span>
+                  <span class="telemetry-value">0.98 STOICH</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         01 // INTERACTIVE ECU DIAGNOSTIC SCANNER
+         ========================================================================== -->
+    <section id="scanner" class="scanner-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-tag">DIAGNOSTIC MATRIX</span>
+          <h2 class="section-title">Interactive Multi-Brand <span class="text-gradient-cyan">ECU Scanner</span></h2>
+          <p class="section-subtitle">Select your motorcycle brand below to initialize real-time CAN-bus electronic diagnostics and sensor health analysis.</p>
+        </div>
+
+        <div class="scanner-container">
+          
+          <!-- Brand Selector Tabs -->
+          <div class="brand-tabs-grid" id="brand-tabs-grid">
+            <div class="brand-tab active" data-brand="yamaha">
+              <span class="brand-logo-icon">YAMAHA</span>
+              <span class="brand-tab-name">R15 / MT-15 / FZS</span>
+            </div>
+            <div class="brand-tab" data-brand="honda">
+              <span class="brand-logo-icon">HONDA</span>
+              <span class="brand-tab-name">CBR 150R / CB / X-Blade</span>
+            </div>
+            <div class="brand-tab" data-brand="suzuki">
+              <span class="brand-logo-icon">SUZUKI</span>
+              <span class="brand-tab-name">GSX-R150 / Gixxer SF</span>
+            </div>
+            <div class="brand-tab" data-brand="bajaj">
+              <span class="brand-logo-icon">BAJAJ</span>
+              <span class="brand-tab-name">Pulsar N160 / NS / Dominar</span>
+            </div>
+            <div class="brand-tab" data-brand="tvs">
+              <span class="brand-logo-icon">TVS</span>
+              <span class="brand-tab-name">Apache 4V / RR 310 / Raider</span>
+            </div>
+            <div class="brand-tab" data-brand="kawasaki">
+              <span class="brand-logo-icon">KAWASAKI</span>
+              <span class="brand-tab-name">Ninja 125/300 / ZX-6R</span>
+            </div>
+            <div class="brand-tab" data-brand="ktm">
+              <span class="brand-logo-icon">KTM</span>
+              <span class="brand-tab-name">Duke / RC 200/390</span>
+            </div>
+            <div class="brand-tab" data-brand="lifan">
+              <span class="brand-logo-icon">LIFAN / GPX</span>
+              <span class="brand-tab-name">KPR 165 / Demon / CFMoto</span>
+            </div>
+            <div class="brand-tab" data-brand="ducati">
+              <span class="brand-logo-icon">DUCATI</span>
+              <span class="brand-tab-name">Panigale / Monster</span>
+            </div>
+            <div class="brand-tab" data-brand="bmw">
+              <span class="brand-logo-icon">BMW</span>
+              <span class="brand-tab-name">S1000RR / G310R</span>
+            </div>
+          </div>
+
+          <!-- Scanner Terminal View -->
+          <div class="scanner-terminal">
+            <div class="scanner-screen">
+              <img src="assets/engine_tuning.jpg" alt="Motorcycle Diagnostic Scan Screen" id="diagnostic-screen-img">
+              <div class="screen-scanline"></div>
+            </div>
+
+            <div class="scanner-telemetry-panel">
+              <div>
+                <div class="terminal-header">
+                  <div class="terminal-title">
+                    <span>⚡ CAN-BUS TELEMETRY LINK</span>
+                  </div>
+                  <span class="terminal-model-badge" id="terminal-model-badge">R15M V4, MT-15, R3, MT-09, R1</span>
+                </div>
+
+                <div class="telemetry-grid">
+                  <div class="telemetry-metric">
+                    <span class="metric-label">// ECU ARCHITECTURE</span>
+                    <span class="metric-val" id="ecu-type-val">Denso 32-Bit MicroCore ECU</span>
+                  </div>
+                  <div class="telemetry-metric">
+                    <span class="metric-label">// MAX REDLINE</span>
+                    <span class="metric-val" id="rpm-limit-val">12,500 RPM</span>
+                  </div>
+                  <div class="telemetry-metric">
+                    <span class="metric-label">// EFI INJECTION PROTOCOL</span>
+                    <span class="metric-val" id="system-status-val">Dual O2 Lambda (VVA Link)</span>
+                  </div>
+                </div>
+
+                <div class="diagnostic-log-wrap">
+                  <span class="log-title">// REAL-TIME DIAGNOSTIC CODE SCAN</span>
+                  <div class="diagnostic-log" id="diagnostic-log">
+                    <!-- Populated by app.js -->
+                  </div>
+                </div>
+              </div>
+
+              <div class="terminal-controls">
+                <button class="btn btn-primary btn-sm" id="run-scan-btn">
+                  <span>⚡ RUN LIVE CAN-BUS SCAN</span>
+                </button>
+                <button class="btn btn-secondary btn-sm open-booking-modal">
+                  <span>BOOK RESOLUTION BAY</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         02 // PRECISION ENGINEERING & SERVICE PACKAGES (BANGLADESH CONTEXT)
+         ========================================================================== -->
+    <section id="services" class="services-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-tag">ENGINEERING SUITE</span>
+          <h2 class="section-title">Master Workshop <span class="text-gradient-amber">Services</span></h2>
+          <p class="section-subtitle">Precision certified engineering packages tailored for motorcycle riders across Bangladesh. Factory torque micrometer specs, ultrasonic component washing, and dyno validation.</p>
+        </div>
+
+        <div class="services-grid" id="master-services-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+          
+          <!-- Service Card 1 -->
+          <div class="service-card">
+            <span class="service-badge">STAGE 3 REBUILD</span>
+            <div>
+              <div class="service-icon">⚙️</div>
+              <h3 class="service-name">Master Engine Overhaul & Balancing</h3>
+              <p class="service-desc">Complete micrometer cylinder bore honing, forged piston fitting, valve lash shimming, and crankshaft dynamic balancing for maximum compression.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> 50-Point Micrometer Tolerance Check</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Valve Seat Lapping & Vacuum Seal Test</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> 6-Month / 5,000 KM Warranty</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳18,500</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+          <!-- Service Card 2 -->
+          <div class="service-card">
+            <span class="service-badge">ECU TUNING</span>
+            <div>
+              <div class="service-icon">💻</div>
+              <h3 class="service-name">Computerized EFI & ECU Flash</h3>
+              <p class="service-desc">Eliminate factory throttle restrictions, calibrate fuel injection pulse width, advance ignition timing curves, and optimize AFR for Bangladesh fuel octane.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Dyno Run Real-Time Mapping</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Quickshifter Cut-Time Calibration</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Custom Rev-Limiter & Pop-Tune</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳7,500</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+          <!-- Service Card 3 -->
+          <div class="service-card">
+            <span class="service-badge">CHASSIS DYNAMICS</span>
+            <div>
+              <div class="service-icon">🔧</div>
+              <h3 class="service-name">USD Suspension & Fork Re-Valving</h3>
+              <p class="service-desc">Inverted front fork disassembly, low-friction SKF oil seal install, custom Motul fork oil viscosity blending, and rear monoshock nitrogen recharge.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Rider Sag & Rebound Damping Tuning</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> High-Pressure Ultrasonic Tube Cleaning</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Precision Laser Triple-Tree Alignment</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳5,500</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+          <!-- Service Card 4 -->
+          <div class="service-card">
+            <span class="service-badge">BRAKING & SAFETY</span>
+            <div>
+              <div class="service-icon">🛑</div>
+              <h3 class="service-name">Superbike Brembo Braking & ABS Bleed</h3>
+              <p class="service-desc">Radial caliper piston rebuild with high-temperature silicone seals, Brembo sintered race pads installation, and pneumatic ABS module high-temp flush.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Motul RBF 660 High-Temp Racing Fluid</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Disc Rotor Micrometer Truing & Deglaze</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Steel Braided Line Custom Routing</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳4,200</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+          <!-- Service Card 5 -->
+          <div class="service-card">
+            <span class="service-badge">EFI PRECISION</span>
+            <div>
+              <div class="service-icon">🧪</div>
+              <h3 class="service-name">EFI Throttle Body & Injector Ultrasonic Service</h3>
+              <p class="service-desc">Ultrasonic fuel injector nozzle decoking, high-pressure flow bench spray pattern test, stepper motor sync, and TPS electronic voltage calibration.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> 28kHz Ultrasonic Chemical Cleaning</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Fuel Atomization Flow Rate Restoration</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Instant Throttle Response Recovery</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳2,200</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+          <!-- Service Card 6 -->
+          <div class="service-card">
+            <span class="service-badge">LASER ALIGNMENT</span>
+            <div>
+              <div class="service-icon">📐</div>
+              <h3 class="service-name">Laser Computerized Chassis & T-Stem Alignment</h3>
+              <p class="service-desc">Restores accidental frame bend, steering cone-set wobble, and wheel tracking offset back to 0.1mm factory laser tolerance.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Hydraulic Jig Straightening System</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Japanese High-Precision Cone-Set Fitting</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> High-Speed Highway Stability Guarantee</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳3,500</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+          <!-- Service Card 7 -->
+          <div class="service-card">
+            <span class="service-badge">TRANSMISSION</span>
+            <div>
+              <div class="service-icon">⛓️</div>
+              <h3 class="service-name">Slipper Clutch & Heavy-Duty D.I.D Chain Setup</h3>
+              <p class="service-desc">FCC friction plate renewal, assist & slipper clutch cam shimming, and D.I.D / RK Gold X-Ring chain laser sprocketing.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Zero Clutch Slip Power Transfer</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Motul Chain Lube Deep Penetration</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Smooth & Crisp Gear Shifts</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳4,800</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+          <!-- Service Card 8 -->
+          <div class="service-card">
+            <span class="service-badge">HIGHWAY TOUR READY</span>
+            <div>
+              <div class="service-icon">🛣️</div>
+              <h3 class="service-name">Pre-Touring 60-Point Highway Safety Overhaul</h3>
+              <p class="service-desc">Comprehensive pre-ride inspection before Sajek, Cox's Bazar, or Sylhet cross-country tours. Ensures 100% mechanical reliability on highways.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Radiator Coolant Flush & Fan Relay Test</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Stator Charging & Battery Load Stress Test</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Brake Fluid, Cable Lubrication & Tire Truing</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳3,200</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+          <!-- Service Card 9 -->
+          <div class="service-card">
+            <span class="service-badge">ELECTRICAL & SMART</span>
+            <div>
+              <div class="service-icon">⚡</div>
+              <h3 class="service-name">SmartXonnect, Wiring & Digital Meter Diagnostics</h3>
+              <p class="service-desc">Full electrical loom diagnostics, Bluetooth SmartXonnect console fix, LED headlight relay upgrade, and CAN-bus sensor wiring repairs.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Short-Circuit & Battery Drain Isolation</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> High-Output Stator Coil Rewinding</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Waterproof Heat-Shrink Connector Seals</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳2,500</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+          <!-- Service Card 10 -->
+          <div class="service-card">
+            <span class="service-badge">NANO DETAILING</span>
+            <div>
+              <div class="service-icon">✨</div>
+              <h3 class="service-name">9H Nano-Ceramic Shield & Detailing</h3>
+              <p class="service-desc">Deep ultrasonic degreasing, 3-stage rotary paint correction removing swirl marks, and 9H dual-layer ceramic glass coating for hydrophobic protection.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Deep Engine Bay Steam Sanitation</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Exhaust Header Chemical Descaling</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> 2-Year Hydrophobic Coating Durability</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳8,500</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+          <!-- Service Card 11 -->
+          <div class="service-card">
+            <span class="service-badge">AESTHETICS</span>
+            <div>
+              <div class="service-icon">🎨</div>
+              <h3 class="service-name">Fairing Dent Repair, Laser Paint & Decals</h3>
+              <p class="service-desc">Plastic welding for cracked sportbike fairings, factory color matching in specialized bake chamber, and custom vinyl wrap installation.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> OEM Color Spectrometer Code Match</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> High-Gloss UV Clear Coat Lacquer</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Custom Monster / MotoGP / Repsol Graphics</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳9,500</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+          <!-- Service Card 12 -->
+          <div class="service-card">
+            <span class="service-badge">PERIODIC CARE</span>
+            <div>
+              <div class="service-icon">🛢️</div>
+              <h3 class="service-name">Express 50-Point Health Check & Motul 300V</h3>
+              <p class="service-desc">Fast-track preventive maintenance: 100% genuine French Motul 300V Ester Core oil, OEM oil filter, D.I.D chain laser alignment, and full ECU check.</p>
+              <ul class="service-specs-list">
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> 50-Point Torque & Safety Inspection</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> Battery Load & Stator Output Analysis</li>
+                <li class="service-spec-item"><span class="spec-icon-dot">●</span> 90-Minute Express Bay Turnaround</li>
+              </ul>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">FROM <strong>৳3,800</strong></div>
+              <button class="btn btn-secondary btn-sm open-booking-modal">SELECT BAY</button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         03 // DYNAMIC COST & BAY TIME ESTIMATOR
+         ========================================================================== -->
+    <section id="estimator" class="estimator-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-tag">CALCULATOR MATRIX</span>
+          <h2 class="section-title">Interactive Service Cost & <span class="text-gradient-cyan">Bay Estimator</span></h2>
+          <p class="section-subtitle">Calculate real-time workshop bay time, technician allocation, and transparent pricing tailored to your bike's displacement.</p>
+        </div>
+
+        <div class="estimator-matrix">
+          <div class="estimator-layout">
+            
+            <div class="estimator-config">
+              <h3>// 01. SELECT MOTORCYCLE CATEGORY</h3>
+              <div class="bike-type-selector">
+                <div class="bike-type-btn" data-type="commuter">
+                  <div class="type-icon">🏍️</div>
+                  <div class="type-name">150cc - 200cc</div>
+                  <div class="type-sub">R15 / CBR / MT / GSX</div>
+                </div>
+                <div class="bike-type-btn" data-type="sport">
+                  <div class="type-icon">⚡</div>
+                  <div class="type-name">250cc - 400cc</div>
+                  <div class="type-sub">Ninja 300 / Duke 390 / R3</div>
+                </div>
+                <div class="bike-type-btn active" data-type="superbike">
+                  <div class="type-icon">🏁</div>
+                  <div class="type-name">600cc - 1000cc+</div>
+                  <div class="type-sub">ZX-6R / Panigale / S1000</div>
+                </div>
+              </div>
+
+              <h3>// 02. SELECT REQUIRED WORKSHOP PROCEDURES</h3>
+              <div class="services-checklist">
+                
+                <div class="service-check-item selected" data-service="engine">
+                  <div class="check-left">
+                    <div class="custom-checkbox">✓</div>
+                    <div>
+                      <div class="check-title">Master Engine Overhaul & Balancing</div>
+                      <div class="check-duration">⏱️ Approx. 14 Workshop Hours</div>
+                    </div>
+                  </div>
+                  <div class="check-price">+ ৳18,500</div>
+                </div>
+
+                <div class="service-check-item selected" data-service="ecu">
+                  <div class="check-left">
+                    <div class="custom-checkbox">✓</div>
+                    <div>
+                      <div class="check-title">Computerized EFI & ECU Flash Tuning</div>
+                      <div class="check-duration">⏱️ Approx. 4 Workshop Hours</div>
+                    </div>
+                  </div>
+                  <div class="check-price">+ ৳7,500</div>
+                </div>
+
+                <div class="service-check-item" data-service="fork">
+                  <div class="check-left">
+                    <div class="custom-checkbox">✓</div>
+                    <div>
+                      <div class="check-title">USD Suspension Re-Valving & Seals</div>
+                      <div class="check-duration">⏱️ Approx. 5 Workshop Hours</div>
+                    </div>
+                  </div>
+                  <div class="check-price">+ ৳5,500</div>
+                </div>
+
+                <div class="service-check-item" data-service="brakes">
+                  <div class="check-left">
+                    <div class="custom-checkbox">✓</div>
+                    <div>
+                      <div class="check-title">Brembo Caliper & ABS High-Temp Flush</div>
+                      <div class="check-duration">⏱️ Approx. 3 Workshop Hours</div>
+                    </div>
+                  </div>
+                  <div class="check-price">+ ৳4,200</div>
+                </div>
+
+                <div class="service-check-item" data-service="ceramic">
+                  <div class="check-left">
+                    <div class="custom-checkbox">✓</div>
+                    <div>
+                      <div class="check-title">9H Nano-Ceramic Shield Detailing</div>
+                      <div class="check-duration">⏱️ Approx. 8 Workshop Hours</div>
+                    </div>
+                  </div>
+                  <div class="check-price">+ ৳8,500</div>
+                </div>
+
+                <div class="service-check-item selected" data-service="fluids">
+                  <div class="check-left">
+                    <div class="custom-checkbox">✓</div>
+                    <div>
+                      <div class="check-title">Motul 300V Oil + OEM Filter Matrix</div>
+                      <div class="check-duration">⏱️ Approx. 1.5 Workshop Hours</div>
+                    </div>
+                  </div>
+                  <div class="check-price">+ ৳3,800</div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Summary Output Card -->
+            <div class="estimator-summary-panel">
+              <div>
+                <div class="summary-header">
+                  <div class="summary-title">// ESTIMATED TOTAL INVESTMENT</div>
+                  <div class="summary-total-price" id="calc-total-price">৳43,210</div>
+                </div>
+
+                <div class="summary-stat-grid">
+                  <div class="summary-stat-card">
+                    <div class="summary-stat-label">BAY DURATION</div>
+                    <div class="summary-stat-val" id="calc-bay-hours">2.8 Days</div>
+                  </div>
+                  <div class="summary-stat-card">
+                    <div class="summary-stat-label">CREW ALLOCATION</div>
+                    <div class="summary-stat-val" id="calc-tech-assigned">2 Certified Techs</div>
+                  </div>
+                  <div class="summary-stat-card">
+                    <div class="summary-stat-label">WARRANTY COVERAGE</div>
+                    <div class="summary-stat-val" style="color: var(--accent-green);">6 Mos / 5k KM</div>
+                  </div>
+                  <div class="summary-stat-card">
+                    <div class="summary-stat-label">PARTS AUTHENTICITY</div>
+                    <div class="summary-stat-val" style="color: var(--accent-cyan);">100% OEM Cert</div>
+                  </div>
+                </div>
+
+                <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px;">
+                  * Includes complimentary 50-point diagnostic dyno run, ultrasonic parts wash, and dynamic testing report.
+                </p>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button class="btn btn-primary btn-lg open-booking-modal" style="width: 100%;">
+                  <span>LOCK IN THIS ESTIMATE & BOOK</span>
+                  <span>➔</span>
+                </button>
+                <button class="btn btn-ghost btn-sm" id="currency-toggle" style="width: 100%;">
+                  SWITCH TO USD ($)
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         04 // INTERACTIVE BEFORE / AFTER RESTORATION SLIDER
+         ========================================================================== -->
+    <section id="restoration" class="restoration-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-tag">PROOF OF CRAFTSMANSHIP</span>
+          <h2 class="section-title">Interactive Workshop <span class="text-gradient-amber">Restoration Slider</span></h2>
+          <p class="section-subtitle">Drag the interactive slider below to witness how M S Motors BD transforms grimy, weathered motorcycle assemblies into showroom-spec perfection.</p>
+        </div>
+
+        <div class="restoration-wrap">
+          <div class="slider-container">
+            <span class="slider-badge badge-before">DIRT & ROAD GRIME</span>
+            <span class="slider-badge badge-after">RESTORED & CERAMIC COATED</span>
+
+            <!-- Before & After Images -->
+            <img src="assets/before_dirty.jpg" alt="Dirty motorcycle wheel and swingarm before restoration" class="slider-image slider-image-before">
+            <img src="assets/after_clean.jpg" alt="Immaculate ceramic coated motorcycle wheel after restoration" class="slider-image slider-image-after">
+
+            <div class="slider-divider">
+              <div class="slider-handle">↔</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         05 // GENUINE PARTS VAULT
+         ========================================================================== -->
+    <section id="parts" class="parts-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-tag">AUTHENTIC COMPONENTS</span>
+          <h2 class="section-title">Genuine Performance <span class="text-gradient-cyan">Parts Vault</span></h2>
+          <p class="section-subtitle">100% genuine imported performance upgrades, brake systems, racing fluids, and OEM engine replacement parts directly available at our Mirpur hub.</p>
+        </div>
+
+        <!-- Controls & Filters -->
+        <div class="parts-controls">
+          <div class="parts-filter-tabs">
+            <button class="filter-pill active" data-filter="all">ALL COMPONENTS</button>
+            <button class="filter-pill" data-filter="exhaust">EXHAUST SYSTEMS</button>
+            <button class="filter-pill" data-filter="brakes">BREMBO BRAKES</button>
+            <button class="filter-pill" data-filter="transmission">CHAINS & SPROCKETS</button>
+            <button class="filter-pill" data-filter="fluids">MOTUL RACING FLUIDS</button>
+            <button class="filter-pill" data-filter="engine">FILTERS & SUSPENSION</button>
+          </div>
+
+          <div class="parts-search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="parts-search" class="parts-search-input" placeholder="Search by model or part...">
+          </div>
+        </div>
+
+        <!-- Parts Catalog Grid -->
+        <div class="parts-grid" id="parts-catalog-grid">
+          <!-- Dynamically populated via JavaScript -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         06 // LIVE WORKSHOP BAY TRACKER
+         ========================================================================== -->
+    <section id="live-bays" class="bays-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-tag">REAL-TIME TELEMETRY</span>
+          <h2 class="section-title">Live Workshop <span class="text-gradient-amber">Bay Status</span></h2>
+          <p class="section-subtitle">Track ongoing jobs across our 6 active precision bays in Mirpur-2, Dhaka. Open 7 days a week.</p>
+        </div>
+
+        <div class="bays-grid">
+          
+          <!-- Bay 1 -->
+          <div class="bay-card active-bay">
+            <div class="bay-card-header">
+              <span class="bay-id">BAY #01 // TUNING DOCK</span>
+              <span class="bay-status-badge status-tuning">STAGE 2 // ECU FLASH</span>
+            </div>
+            <h4 class="bay-bike-model">Yamaha YZF-R15M V4</h4>
+            <p class="bay-service-type">CAN-Bus ECU Remap + Quickshifter Cal</p>
+            <div class="bay-progress-bar-wrap">
+              <div class="bay-progress-fill" style="width: 78%;"></div>
+            </div>
+            <div class="bay-progress-text">
+              <span>PROGRESS: 78%</span>
+              <span>EST. READY: 3:30 PM</span>
+            </div>
+          </div>
+
+          <!-- Bay 2 -->
+          <div class="bay-card active-bay">
+            <div class="bay-card-header">
+              <span class="bay-id">BAY #02 // OVERHAUL DOCK</span>
+              <span class="bay-status-badge status-tuning">STAGE 5 // DYNO RUN</span>
+            </div>
+            <h4 class="bay-bike-model">Kawasaki Ninja ZX-6R 636</h4>
+            <p class="bay-service-type">Full Master Engine Rebuild & Shimming</p>
+            <div class="bay-progress-bar-wrap">
+              <div class="bay-progress-fill" style="width: 88%;"></div>
+            </div>
+            <div class="bay-progress-text">
+              <span>PROGRESS: 88%</span>
+              <span>EST. READY: 5:00 PM</span>
+            </div>
+          </div>
+
+          <!-- Bay 3 -->
+          <div class="bay-card completed-bay">
+            <div class="bay-card-header">
+              <span class="bay-id">BAY #03 // SUSPENSION DOCK</span>
+              <span class="bay-status-badge status-ready">100% READY FOR PICKUP</span>
+            </div>
+            <h4 class="bay-bike-model">KTM RC 390 2024</h4>
+            <p class="bay-service-type">WP APEX USD Fork Re-valving & Seals</p>
+            <div class="bay-progress-bar-wrap">
+              <div class="bay-progress-fill" style="width: 100%; background: var(--accent-green);"></div>
+            </div>
+            <div class="bay-progress-text">
+              <span style="color: var(--accent-green);">INSPECTION PASSED ✓</span>
+              <span>RIDER NOTIFIED</span>
+            </div>
+          </div>
+
+          <!-- Bay 4 -->
+          <div class="bay-card active-bay">
+            <div class="bay-card-header">
+              <span class="bay-id">BAY #04 // DETAILING DOCK</span>
+              <span class="bay-status-badge status-tuning">CERAMIC CURING</span>
+            </div>
+            <h4 class="bay-bike-model">Honda CBR650R Inline-4</h4>
+            <p class="bay-service-type">9H Dual-Layer Nano Ceramic Coat</p>
+            <div class="bay-progress-bar-wrap">
+              <div class="bay-progress-fill" style="width: 45%;"></div>
+            </div>
+            <div class="bay-progress-text">
+              <span>PROGRESS: 45%</span>
+              <span>EST. READY: Tomorrow 11 AM</span>
+            </div>
+          </div>
+
+          <!-- Bay 5 -->
+          <div class="bay-card active-bay">
+            <div class="bay-card-header">
+              <span class="bay-id">BAY #05 // DIAGNOSTICS</span>
+              <span class="bay-status-badge status-tuning">DESMO SHIMMING</span>
+            </div>
+            <h4 class="bay-bike-model">Ducati Monster 821</h4>
+            <p class="bay-service-type">Desmodromic Valve Clearance Check</p>
+            <div class="bay-progress-bar-wrap">
+              <div class="bay-progress-fill" style="width: 62%;"></div>
+            </div>
+            <div class="bay-progress-text">
+              <span>PROGRESS: 62%</span>
+              <span>EST. READY: 6:30 PM</span>
+            </div>
+          </div>
+
+          <!-- Bay 6 -->
+          <div class="bay-card active-bay">
+            <div class="bay-card-header">
+              <span class="bay-id">BAY #06 // EXPRESS FLUIDS</span>
+              <span class="bay-status-badge status-tuning">FINAL TESTING</span>
+            </div>
+            <h4 class="bay-bike-model">Suzuki GSX-R150 DOHC</h4>
+            <p class="bay-service-type">Motul 300V Oil Matrix + DID Chain Setup</p>
+            <div class="bay-progress-bar-wrap">
+              <div class="bay-progress-fill" style="width: 92%;"></div>
+            </div>
+            <div class="bay-progress-text">
+              <span>PROGRESS: 92%</span>
+              <span>EST. READY: 20 MINS</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Live Repair Ticket Search -->
+        <div class="ticket-lookup-box">
+          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">// LIVE REPAIR TICKET LOOKUP</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">Enter your Workshop Job ID (e.g. <code>MSM-8821</code>) to track your bike's live milestone status.</p>
+          <div class="lookup-input-group">
+            <input type="text" id="lookup-ticket-id" class="lookup-input" placeholder="e.g. MSM-8821" value="MSM-8821">
+            <button class="btn btn-primary" id="ticket-search-btn">SEARCH TICKET</button>
+          </div>
+          <div class="lookup-result" id="ticket-result-box">
+            <!-- Populated on click -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         07 // WORKSHOP FACILITY SHOWCASE
+         ========================================================================== -->
+    <section class="facility-section" style="background: var(--bg-dark); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">MIRPUR-2 WORKSHOP</span>
+          <h2 class="section-title">Built for <span class="text-gradient-cyan">Maximum Precision</span></h2>
+          <p class="section-subtitle">Equipped with state-of-the-art hydraulic lifts, computerized DynoJet testing chamber, and Snap-On diagnostic suites. Open 7 days a week.</p>
+        </div>
+
+        <div style="border-radius: 16px; overflow: hidden; border: 1px solid var(--border-card); box-shadow: var(--shadow-hud);">
+          <img src="assets/workshop_interior.jpg" alt="M S Motors BD Modern Workshop Interior" style="width: 100%; display: block;">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         08 // RIDER NAVIGATION & LOCATION ASSISTANCE
+         ========================================================================== -->
+    <section id="location" class="location-section" style="border-top: 1px solid var(--border-subtle);">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-tag">RIDER NAVIGATION ASSISTANCE</span>
+          <h2 class="section-title">Visit M S Motors <span class="text-gradient-amber">Mirpur-2 Hub</span></h2>
+          <p class="section-subtitle">Located conveniently at 252 Mirpur-2 Main Road. Open 7 days a week (10:00 AM - 09:30 PM). Direct turn-by-turn navigation for motorcycle riders across Dhaka.</p>
+        </div>
+
+        <div class="location-grid" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 20px; padding: 32px; box-shadow: var(--shadow-hud);">
+          
+          <!-- Google Map Embed & Navigation HUD -->
+          <div style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div style="border-radius: 14px; overflow: hidden; border: 1px solid var(--border-subtle); position: relative; aspect-ratio: 16 / 10; background: #000;">
+              <iframe 
+                src="https://maps.google.com/maps?q=MS+Motors+252+Mirpur+Dhaka&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                width="100%" 
+                height="100%" 
+                style="border:0; filter: invert(90%) hue-rotate(180deg) contrast(120%);" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+              <div style="position: absolute; top: 12px; left: 12px; background: rgba(6,8,12,0.9); backdrop-filter: blur(8px); border: 1px solid var(--accent-amber); padding: 6px 12px; border-radius: 6px; font-family: var(--font-telemetry); font-size: 0.72rem; color: #FFF;">
+                📍 MS MOTORS, 252 MIRPUR-2 · OPEN 7 DAYS
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;">
+              <a href="https://maps.app.goo.gl/SF9J1PFRU5ouurPF6" target="_blank" class="btn btn-primary" style="flex: 1; min-width: 220px;">
+                <span>📍 OPEN IN GOOGLE MAPS</span>
+                <span>➔</span>
+              </a>
+              <a href="https://wa.me/8801975723538?text=Hello%20Shahin%20Bhai,%20I%20am%20heading%20to%20MS%20Motors%20bd%20(Mirpur-2),%20please%20send%20exact%20live%20location%20pin." target="_blank" class="btn btn-secondary" style="flex: 1; min-width: 220px;">
+                <span>💬 WHATSAPP LIVE PIN</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Rider Route Directions & Landmark Matrix -->
+          <div style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 14px; margin-bottom: 20px;">
+                <div>
+                  <span style="font-family: var(--font-telemetry); font-size: 0.75rem; color: var(--accent-green); font-weight: 700;">● OPEN 7 DAYS A WEEK (EVERYDAY 10:00 AM - 09:30 PM)</span>
+                  <h3 style="font-size: 1.3rem; margin-top: 4px;">Rider Route Assistance</h3>
+                </div>
+                <div style="text-align: right; font-family: var(--font-telemetry); font-size: 0.75rem; color: var(--text-muted);">
+                  ADMIN: <strong style="color: #FFF;">SHAHIN</strong>
+                </div>
+              </div>
+
+              <!-- Direction Highlights -->
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div style="background: var(--bg-dark); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px;">
+                  <div style="display: flex; align-items: center; gap: 10px; color: var(--accent-amber); font-family: var(--font-telemetry); font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">
+                    <span>🏍️ DIRECT ACCESS IN MIRPUR-2</span>
+                  </div>
+                  <p style="font-size: 0.82rem; color: var(--text-secondary);">Located directly at building 252 Mirpur-2 Main Road, easily accessible from Mirpur-2 Circle, Sony Square, and Commerce College road.</p>
+                </div>
+
+                <div style="background: var(--bg-dark); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px;">
+                  <div style="display: flex; align-items: center; gap: 10px; color: var(--accent-cyan); font-family: var(--font-telemetry); font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">
+                    <span>⚡ FROM MIRPUR-10 & METRO RAIL</span>
+                  </div>
+                  <p style="font-size: 0.82rem; color: var(--text-secondary);">Just 2 minutes straight ride from Mirpur-10 roundabout connecting directly down to Mirpur-2.</p>
+                </div>
+
+                <div style="background: var(--bg-dark); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px;">
+                  <div style="display: flex; align-items: center; gap: 10px; color: var(--accent-green); font-family: var(--font-telemetry); font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">
+                    <span>🚨 BREAKDOWN & TOWING RECOVERY (7 DAYS)</span>
+                  </div>
+                  <p style="font-size: 0.82rem; color: var(--text-secondary);">Stuck on the road? Call hotline <strong style="color: #FFF;">01975-723538</strong> for direct workshop towing pickup 7 days a week.</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-family: var(--font-telemetry); font-size: 0.78rem; color: var(--text-muted);">
+                Official Link: <a href="https://maps.app.goo.gl/SF9J1PFRU5ouurPF6" target="_blank" style="color: var(--accent-cyan);">maps.app.goo.gl/SF9J1PFRU5ouurPF6</a>
+              </span>
+              <a href="tel:01975723538" class="btn btn-ghost btn-sm">
+                <span>📞 CALL DESK</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         FOOTER & LOCATION COMMAND MATRIX
+         ========================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        
+        <div class="footer-grid">
+          
+          <div>
+            <a href="#" class="brand-logo">
+              <div class="logo-symbol">MS</div>
+              <div class="brand-info">
+                <span class="brand-name">M S MOTORS <span class="highlight">BD</span></span>
+                <span class="brand-tagline">PRECISION WORKSHOP & PARTS</span>
+              </div>
+            </a>
+            <p class="footer-brand-desc">
+              Multi-brand motorcycle service center and authentic parts importer based in <strong>Mirpur-2, Dhaka</strong>. Led by <strong>Shahin</strong> and our team of precision certified engineers. Open 7 days a week.
+            </p>
+            <div style="margin-top: 14px; font-family: var(--font-telemetry); font-size: 0.8rem; color: var(--accent-cyan);">
+              <span>CHIEF ADMINISTRATOR: <strong>SHAHIN</strong></span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">NAVIGATION</h4>
+            <ul class="footer-links">
+              <li><a href="#scanner">ECU Diagnostic Scanner</a></li>
+              <li><a href="#services">Master Services</a></li>
+              <li><a href="#estimator">Cost & Bay Estimator</a></li>
+              <li><a href="#restoration">Restoration Slider</a></li>
+              <li><a href="#parts">Genuine Parts Vault</a></li>
+              <li><a href="#location">Mirpur-2 Location & Map</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">HELP & DIRECT CONTACT</h4>
+            <ul class="footer-links">
+              <li><a href="tel:01975723538" style="color: var(--accent-amber); font-weight: 700;">📞 01975-723538 (Hotline)</a></li>
+              <li><a href="mailto:shahin.msmotors@gmail.com" style="color: var(--accent-cyan);">✉️ shahin.msmotors@gmail.com</a></li>
+              <li><a href="https://wa.me/8801975723538" target="_blank" style="color: var(--accent-green); font-weight: 700;">💬 WhatsApp Live Support (7 Days)</a></li>
+              <li><a href="https://maps.app.goo.gl/SF9J1PFRU5ouurPF6" target="_blank" style="color: var(--accent-amber);">📍 Google Maps (252 Mirpur-2)</a></li>
+              <li><a href="admin.html" style="color: var(--text-muted);">🔒 Operator Command Center (Admin: Shahin)</a></li>
+              <li><a href="https://www.facebook.com/msmotorsbd" target="_blank">Facebook Official Page (4.5k+)</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">WORKSHOP LOCATION HUD</h4>
+            <div class="location-hud-box">
+              <div class="hud-map-coords">📍 LAT: 23.8071° N | LON: 90.3686° E</div>
+              <p style="color: #FFF; font-weight: 600; margin-bottom: 6px;">MS MOTORS, 252</p>
+              <p style="color: var(--text-secondary); margin-bottom: 6px;">Mirpur-2 Main Road, Dhaka, Bangladesh</p>
+              <p style="color: var(--accent-green); font-size: 0.75rem; font-weight: 700; margin-bottom: 6px;">🟢 OPEN 7 DAYS A WEEK · 10AM - 9:30PM</p>
+              <p style="color: var(--text-muted); font-size: 0.72rem; margin-bottom: 12px;">Hotline: 01975-723538 | Email: shahin.msmotors@gmail.com</p>
+              <div style="display: flex; gap: 8px;">
+                <a href="https://maps.app.goo.gl/SF9J1PFRU5ouurPF6" target="_blank" class="btn btn-secondary btn-sm" style="flex: 1;">
+                  GOOGLE MAPS
+                </a>
+                <a href="https://wa.me/8801975723538" target="_blank" class="btn btn-primary btn-sm" style="flex: 1;">
+                  WHATSAPP
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <div>© 2026 M S MOTORS BD. ALL RIGHTS RESERVED. // OPERATED BY SHAHIN · OPEN 7 DAYS</div>
+          <div>POWERED BY HIGH-OCTANE KINETIC ENGINE</div>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       VIP WORKSHOP BAY BOOKING MODAL
+       ========================================================================== -->
+  <div class="booking-modal-overlay" id="booking-modal">
+    <div class="booking-modal-card">
+      <button class="modal-close-btn" aria-label="Close Modal">✕</button>
+
+      <!-- Booking Form (Netlify Drop Enabled) -->
+      <form id="vip-booking-form" name="workshop-reservations" method="POST" data-netlify="true" netlify>
+        <input type="hidden" name="form-name" value="workshop-reservations">
+        
+        <div class="section-header" style="text-align: left; margin-bottom: 24px;">
+          <span class="section-tag">PRIORITY RESERVATION</span>
+          <h2 class="section-title" style="font-size: 1.8rem;">Book Workshop <span class="text-gradient-amber">Bay Access</span></h2>
+          <p class="section-subtitle">Select your preferred date, time slot, and service requirements. Instant VIP pass generated upon submission.</p>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="book-name">Rider Name</label>
+            <input type="text" id="book-name" name="rider_name" class="form-input" placeholder="e.g. Shakib Al Hasan" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="book-phone">Phone / WhatsApp Number</label>
+            <input type="tel" id="book-phone" name="phone_number" class="form-input" placeholder="e.g. 017XXXXXXXX" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="book-model">Motorcycle Make & Model</label>
+            <input type="text" id="book-model" name="bike_model" class="form-input" list="bd-motorcycles-list" placeholder="e.g. Yamaha R15 V4 / Pulsar N160 / Gixxer SF" required>
+            <datalist id="bd-motorcycles-list">
+              <option value="Yamaha YZF-R15 V4 / R15M / R15 V3">
+              <option value="Yamaha MT-15 V2 / Version 1">
+              <option value="Yamaha FZS V3 ABS / FZS V4 / FZ-X">
+              <option value="Yamaha R3 / MT-03">
+              <option value="Honda CBR 150R (Indonesian / Repsol)">
+              <option value="Honda CB150R Streetster / ExMotion">
+              <option value="Honda X-Blade 160 ABS">
+              <option value="Honda Hornet 160R / CB Hornet 2.0">
+              <option value="Suzuki GSX-R150 DOHC Dual ABS">
+              <option value="Suzuki Gixxer SF 150 Fi ABS / Carb">
+              <option value="Suzuki Gixxer 250 / SF 250">
+              <option value="Bajaj Pulsar N160 Dual Channel ABS">
+              <option value="Bajaj Pulsar NS200 / NS160 Fi ABS">
+              <option value="Bajaj Dominar 400 / Dominar 250">
+              <option value="Bajaj Pulsar 150 Twin Disc / Neon">
+              <option value="TVS Apache RTR 160 4V Special Edition">
+              <option value="TVS Apache RTR 200 4V Fi ABS">
+              <option value="TVS Apache RR 310 Race Spec">
+              <option value="Kawasaki Ninja 125 / Ninja 300 / Ninja 400">
+              <option value="Kawasaki Ninja ZX-6R 636 / ZX-10R">
+              <option value="KTM RC 125 / RC 200 / RC 390">
+              <option value="KTM Duke 125 / Duke 200 / Duke 250 / Duke 390">
+              <option value="Lifan KPR 165 EFI / KPR 150">
+              <option value="GPX Demon GR165R / Raptor 165">
+              <option value="CFMoto 250SR / 300SR / 300NK">
+              <option value="Hero Karizma XMR 210 / Thriller 160R 4V">
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="book-reg">Registration Plate Number (Optional)</label>
+            <input type="text" id="book-reg" name="registration_plate" class="form-input" placeholder="e.g. DHAKA-METRO-LA-12-3456">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="book-service-pkg">Primary Service Tier</label>
+            <select id="book-service-pkg" name="service_package" class="form-select">
+              <option value="Master Engine Rebuild & Balancing">Master Engine Overhaul & Balancing (৳18,500)</option>
+              <option value="Computerized EFI & ECU Flash">Computerized EFI & ECU Flash Tuning (৳7,500)</option>
+              <option value="USD Suspension & Fork Re-Valving">USD Suspension & Fork Re-Valving (৳5,500)</option>
+              <option value="Superbike Brembo Braking & ABS Bleed">Superbike Brembo Braking & ABS Bleed (৳4,200)</option>
+              <option value="EFI Throttle Body & Injector Ultrasonic Service">EFI Throttle Body & Injector Ultrasonic Service (৳2,200)</option>
+              <option value="Laser Computerized Chassis & T-Stem Alignment">Laser Computerized Chassis & T-Stem Alignment (৳3,500)</option>
+              <option value="Slipper Clutch & Heavy-Duty D.I.D Chain Setup">Slipper Clutch & Heavy-Duty D.I.D Chain Setup (৳4,800)</option>
+              <option value="Pre-Touring 60-Point Highway Safety Overhaul">Pre-Touring 60-Point Highway Safety Overhaul (৳3,200)</option>
+              <option value="SmartXonnect, Wiring & Digital Meter Diagnostics">SmartXonnect, Wiring & Digital Meter Diagnostics (৳2,500)</option>
+              <option value="9H Nano-Ceramic Shield & Detailing">9H Nano-Ceramic Shield & Detailing (৳8,500)</option>
+              <option value="Fairing Dent Repair, Laser Paint & Decals">Fairing Dent Repair, Laser Paint & Decals (৳9,500)</option>
+              <option value="Express 50-Point & Motul 300V Oil Matrix">Express 50-Point & Motul 300V Oil Matrix (৳3,800)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="book-time-slot">Preferred Bay Time Slot</label>
+            <select id="book-time-slot" name="bay_time_slot" class="form-select">
+              <option value="Morning Slot (10:00 AM - 01:30 PM)">Morning Slot (10:00 AM - 01:30 PM)</option>
+              <option value="Afternoon Slot (02:30 PM - 06:00 PM)">Afternoon Slot (02:30 PM - 06:00 PM)</option>
+              <option value="Evening Slot (06:30 PM - 09:30 PM)">Evening Slot (06:30 PM - 09:30 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="book-notes">Special Engineering Notes / Symptom Description</label>
+          <textarea id="book-notes" name="rider_notes" class="form-textarea" rows="2" placeholder="Mention any unusual engine vibration, throttle lag, brake shudder..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 10px;" id="submit-booking-btn">
+          <span>CONFIRM VIP BAY RESERVATION</span>
+          <span>⚡</span>
+        </button>
+      </form>
+
+      <!-- VIP Generated Ticket / Pass (Shown after submit) -->
+      <div class="vip-pass-card" id="vip-pass-card">
+        <div class="pass-header">
+          <div>
+            <span style="font-family: var(--font-telemetry); color: var(--accent-green); font-weight: 700; font-size: 0.8rem;">
+              ● CONFIRMED PRIORITY PASS
+            </span>
+            <h3 style="font-size: 1.5rem; margin-top: 4px;">M S MOTORS BD VIP WORKSHOP PASS</h3>
+          </div>
+          <div class="pass-qr-wrap" id="pass-qr-code">
+            <!-- Dynamic QR inserted here -->
+          </div>
+        </div>
+
+        <div class="pass-details-grid">
+          <div>
+            <div style="color: var(--text-muted); font-size: 0.7rem;">BOOKING REFERENCE</div>
+            <div style="color: var(--accent-amber); font-weight: 800; font-size: 1.2rem;" id="pass-ref-id">MSM-2026-9842</div>
+          </div>
+          <div>
+            <div style="color: var(--text-muted); font-size: 0.7rem;">RIDER NAME</div>
+            <div style="color: #FFF; font-weight: 700;" id="pass-rider-name">Shakib Al Hasan</div>
+          </div>
+          <div>
+            <div style="color: var(--text-muted); font-size: 0.7rem;">MOTORCYCLE</div>
+            <div style="color: #FFF; font-weight: 700;" id="pass-bike-model">Yamaha R15M V4</div>
+          </div>
+          <div>
+            <div style="color: var(--text-muted); font-size: 0.7rem;">REGISTRATION / PLATE</div>
+            <div style="color: var(--text-cyan); font-weight: 700;" id="pass-reg-no">DHAKA-METRO-LA-2026</div>
+          </div>
+          <div>
+            <div style="color: var(--text-muted); font-size: 0.7rem;">ASSIGNED BAY SLOT</div>
+            <div style="color: #FFF; font-weight: 700;" id="pass-slot-time">Morning Slot (10:00 AM)</div>
+          </div>
+          <div>
+            <div style="color: var(--text-muted); font-size: 0.7rem;">SERVICE PROTOCOL</div>
+            <div style="color: #FFF; font-weight: 700;" id="pass-service-tier">Computerized EFI & ECU Flash</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;">
+          <button class="btn btn-primary btn-sm" id="pass-whatsapp-btn" style="flex: 1; min-width: 160px;">
+            <span>💬 SEND TO WHATSAPP DESK</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.print()" style="flex: 1; min-width: 120px;">
+            <span>🖨️ PRINT PASS</span>
+          </button>
+          <button class="btn btn-ghost btn-sm" id="book-another-btn" style="flex: 1; min-width: 160px; color: var(--accent-cyan); border-color: var(--accent-cyan);">
+            <span>➕ BOOK ANOTHER PASS</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Master JavaScript Engine -->
+  <script src="app.js"></script>
+</body>
+</html>

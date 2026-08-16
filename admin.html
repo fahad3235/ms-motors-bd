@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M S Motors BD | Administrator Command Center</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Master Admin Stylesheet -->
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       LOGIN GATEWAY / AUTH SCREEN (RESTRICTED ACCESS)
+       ========================================================================== -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="login-logo">MS</div>
+      <h2 class="login-title">COMMAND CENTER</h2>
+      <p class="login-subtitle">// M S MOTORS BD · RESTRICTED OPERATOR GATEWAY</p>
+
+      <!-- Error / Access Denied Banner -->
+      <div id="login-error-msg" style="display: none; background: rgba(255, 0, 85, 0.15); border: 1px solid var(--accent-crimson); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-family: var(--font-telemetry); font-size: 0.78rem; color: #FF4D6D; text-align: center;">
+        ⛔ ACCESS DENIED: Invalid Username or Security Password!
+      </div>
+
+      <form class="login-form" id="admin-login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-user">Operator Username</label>
+          <input type="text" id="login-user" class="form-input" placeholder="Enter Username" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-pass">Security Key / Password</label>
+          <input type="password" id="login-pass" class="form-input" placeholder="••••••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top: 10px;">
+          <span>⚡ AUTHENTICATE & ENTER</span>
+        </button>
+      </form>
+
+      <div style="margin-top: 16px; font-family: var(--font-telemetry); font-size: 0.7rem; color: var(--text-muted); text-align: center;">
+        AUTHORIZED OPERATORS ONLY // 256-BIT ENCRYPTED
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="admin-toast" id="admin-toast"></div>
+
+  <!-- ==========================================================================
+       ADMIN SHELL: SIDEBAR + WORKSPACE
+       ========================================================================== -->
+  <div class="admin-wrapper">
+    
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">MS</div>
+          <div class="sidebar-brand-text">
+            <span class="sidebar-title">M S MOTORS</span>
+            <span class="sidebar-role">WORKSHOP OPS 2.0</span>
+          </div>
+        </div>
+
+        <ul class="sidebar-nav">
+          <li>
+            <button class="nav-item-btn active" data-tab="bays">
+              <span class="nav-icon">🛠️</span>
+              <span>Bays Controller</span>
+              <span class="nav-badge">6</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item-btn" data-tab="bookings">
+              <span class="nav-icon">📅</span>
+              <span>Bookings & Passes</span>
+              <span class="nav-badge" id="bookings-count-badge">4</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item-btn" data-tab="parts">
+              <span class="nav-icon">⚙️</span>
+              <span>Parts Vault</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item-btn" data-tab="services">
+              <span class="nav-icon">🛠️</span>
+              <span>Master Services</span>
+              <span class="nav-badge" id="services-count-badge">12</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item-btn" data-tab="analytics">
+              <span class="nav-icon">📊</span>
+              <span>Analytics & Backup</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div style="background: rgba(0, 229, 255, 0.05); border: 1px solid rgba(0, 229, 255, 0.2); border-radius: 8px; padding: 10px; font-family: var(--font-telemetry); font-size: 0.72rem; margin-bottom: 6px;">
+          <div style="color: var(--accent-amber); font-weight: 700;">📞 01975-723538</div>
+          <div style="color: var(--text-muted); font-size: 0.65rem; word-break: break-all;">✉️ shahin.msmotors@gmail.com</div>
+        </div>
+
+        <a href="index.html" class="btn btn-secondary btn-sm" style="width: 100%; text-align: center;">
+          <span>🌐 VIEW LIVE SITE</span>
+        </a>
+        <div class="user-profile-badge">
+          <div class="user-avatar" style="background: var(--accent-amber); color: #000; font-weight: 900;">SM</div>
+          <div class="user-info">
+            <span class="user-name">Shahin</span>
+            <span class="user-status">● Chief Administrator</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="logout-btn" style="margin-left: auto; padding: 4px 8px;" title="Logout">
+            ⏻
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+      
+      <!-- Topbar -->
+      <div class="admin-topbar">
+        <div class="page-heading">
+          <h1 class="page-title" id="current-tab-title">Bays Controller</h1>
+          <span class="page-subtitle">// REAL-TIME WORKSHOP TELEMETRY & DISPATCH</span>
+        </div>
+
+        <div class="topbar-actions">
+          <div id="cloud-sync-status-badge" style="display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-telemetry); font-size: 0.75rem; color: var(--accent-green); background: rgba(0,245,155,0.12); border: 1px solid var(--accent-green); padding: 6px 12px; border-radius: 6px;" title="Connected to Central Cloud Database">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-green); display: inline-block;"></span>
+            <span id="cloud-sync-text">LIVE CLOUD SYNC: ACTIVE</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="force-sync-btn" title="Check for new reservations immediately from all devices">
+            🔄 SYNC
+          </button>
+          <a href="https://maps.app.goo.gl/SF9J1PFRU5ouurPF6" target="_blank" style="text-decoration: none; font-family: var(--font-telemetry); font-size: 0.8rem; color: var(--accent-green); background: rgba(0,245,155,0.1); border: 1px solid var(--accent-green); padding: 6px 12px; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px;" title="View Live Workshop Location on Google Maps">
+            <span>🟢 MIRPUR-2</span>
+            <span>📍 MAP</span>
+          </a>
+          <button class="btn btn-primary btn-sm" id="export-data-btn">
+            💾 BACKUP
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Overview -->
+      <div class="stats-overview-grid">
+        <div class="overview-card amber">
+          <div class="overview-label">// ACTIVE WORKSHOP LOAD</div>
+          <div class="overview-value" id="stats-active-bays">5 / 6 BAYS</div>
+          <div class="overview-trend">↑ 83.3% Utilization</div>
+        </div>
+
+        <div class="overview-card green">
+          <div class="overview-label">// ACTIVE BOOKING PASSES</div>
+          <div class="overview-value" id="stats-total-bookings">0 PASSES</div>
+          <div class="overview-trend" style="color: var(--accent-green);">🟢 Real-time Synchronized</div>
+        </div>
+
+        <div class="overview-card cyan">
+          <div class="overview-label">// MASTER SERVICES OFFERED</div>
+          <div class="overview-value" id="stats-total-services">12 SERVICES</div>
+          <div class="overview-trend" style="color: var(--accent-cyan);">⚙️ Custom Editable</div>
+        </div>
+
+        <div class="overview-card crimson">
+          <div class="overview-label">// GENUINE PARTS IN VAULT</div>
+          <div class="overview-value" id="stats-total-parts">6 ITEMS</div>
+          <div class="overview-trend" style="color: var(--accent-amber);">⚠️ With Live Images</div>
+        </div>
+      </div>
+
+      <!-- ==========================================================================
+           TAB 1: WORKSHOP BAYS CONTROLLER
+           ========================================================================== -->
+      <div class="tab-pane active" id="tab-bays">
+        <div class="bays-admin-grid" id="bays-admin-container">
+          <!-- Populated by admin.js -->
+        </div>
+      </div>
+
+      <!-- ==========================================================================
+           TAB 2: BOOKINGS & VIP RESERVATIONS
+           ========================================================================== -->
+      <div class="tab-pane" id="tab-bookings">
+        <div class="table-card" style="margin-bottom: 30px;">
+          <div class="table-header-bar" style="flex-wrap: wrap; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.1rem; color: var(--accent-cyan);">// ACTIVE VIP BOOKING RESERVATIONS & PASSES</h3>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">Manage incoming applications from website riders. Confirm, assign to bays, or notify on WhatsApp.</p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <input type="text" id="booking-search-input" class="form-input" placeholder="🔍 Search Rider, Phone, Bike, Reg..." style="padding: 8px 14px; font-size: 0.85rem; width: 240px;">
+              <button type="button" class="btn btn-primary btn-sm" id="add-booking-btn" onclick="document.getElementById('admin-new-booking-form').scrollIntoView({behavior:'smooth'})">
+                <span>+ DISPATCH TICKET</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Status Filters -->
+          <div style="display: flex; gap: 8px; padding: 12px 20px; background: rgba(16, 21, 34, 0.6); border-bottom: 1px solid var(--border-subtle); overflow-x: auto;">
+            <button type="button" class="btn btn-ghost btn-sm booking-filter-btn active" data-filter="all">ALL (<span id="count-filter-all">0</span>)</button>
+            <button type="button" class="btn btn-ghost btn-sm booking-filter-btn" data-filter="pending" style="color: var(--accent-amber);">⏳ PENDING (<span id="count-filter-pending">0</span>)</button>
+            <button type="button" class="btn btn-ghost btn-sm booking-filter-btn" data-filter="confirmed" style="color: var(--accent-cyan);">✓ CONFIRMED (<span id="count-filter-confirmed">0</span>)</button>
+            <button type="button" class="btn btn-ghost btn-sm booking-filter-btn" data-filter="completed" style="color: var(--accent-green);">✅ COMPLETED (<span id="count-filter-completed">0</span>)</button>
+            <button type="button" class="btn btn-ghost btn-sm booking-filter-btn" data-filter="cancelled" style="color: var(--accent-crimson);">✕ CANCELLED (<span id="count-filter-cancelled">0</span>)</button>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>REF ID</th>
+                <th>RIDER & PHONE</th>
+                <th>MOTORCYCLE</th>
+                <th>SERVICE TIER</th>
+                <th>BAY SLOT</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-table-body">
+              <!-- Populated by admin.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Add Booking Directly -->
+        <div class="editor-panel">
+          <h3 style="font-size: 1.1rem; margin-bottom: 16px; color: var(--accent-amber);">// DISPATCH NEW VIP WORKSHOP TICKET (MANUAL ENTRY)</h3>
+          <form id="admin-new-booking-form">
+            <div class="editor-grid-2col">
+              <div class="form-group">
+                <label class="form-label">Rider Name</label>
+                <input type="text" id="new-book-rider" class="form-input" placeholder="e.g. Mahfuzur Rahman" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone / WhatsApp</label>
+                <input type="tel" id="new-book-phone" class="form-input" placeholder="e.g. 017XXXXXXXX" required>
+              </div>
+            </div>
+
+            <div class="editor-grid-2col" style="margin-top: 14px;">
+              <div class="form-group">
+                <label class="form-label">Bike Model</label>
+                <input type="text" id="new-book-bike" class="form-input" list="admin-bd-bikes" placeholder="e.g. Yamaha R15 V4 / Pulsar N160 / Apache 4V" required>
+                <datalist id="admin-bd-bikes">
+                  <option value="Yamaha YZF-R15 V4 / R15M / R15 V3">
+                  <option value="Yamaha MT-15 V2">
+                  <option value="Yamaha FZS V3 ABS / FZS V4">
+                  <option value="Honda CBR 150R (Indonesian / Repsol)">
+                  <option value="Honda X-Blade 160 ABS">
+                  <option value="Suzuki GSX-R150 DOHC Dual ABS">
+                  <option value="Suzuki Gixxer SF 150 Fi ABS">
+                  <option value="Bajaj Pulsar N160 Dual Channel ABS">
+                  <option value="Bajaj Pulsar NS200 / NS160">
+                  <option value="Bajaj Dominar 400 / 250">
+                  <option value="TVS Apache RTR 160 4V Special Edition">
+                  <option value="TVS Apache RR 310">
+                  <option value="Kawasaki Ninja 125 / Ninja 300 / ZX-6R">
+                  <option value="KTM RC 125 / RC 200 / RC 390">
+                  <option value="Lifan KPR 165 EFI / GPX Demon">
+                  <option value="Hero Karizma XMR 210">
+                </datalist>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Registration Plate</label>
+                <input type="text" id="new-book-reg" class="form-input" placeholder="e.g. DHAKA-METRO-LA-9988">
+              </div>
+            </div>
+
+            <div class="editor-grid-2col" style="margin-top: 14px;">
+              <div class="form-group">
+                <label class="form-label">Service Required</label>
+                <select id="new-book-service" class="form-select">
+                  <option value="Master Engine Overhaul & Balancing">Master Engine Overhaul & Balancing (৳18,500)</option>
+                  <option value="Computerized EFI & ECU Flash Tuning">Computerized EFI & ECU Flash Tuning (৳7,500)</option>
+                  <option value="USD Suspension & Fork Re-Valving">USD Suspension & Fork Re-Valving (৳5,500)</option>
+                  <option value="Superbike Brembo Braking & ABS Bleed">Superbike Brembo Braking & ABS Bleed (৳4,200)</option>
+                  <option value="EFI Throttle Body & Injector Ultrasonic Service">EFI Throttle Body & Injector Ultrasonic Service (৳2,200)</option>
+                  <option value="Laser Computerized Chassis & T-Stem Alignment">Laser Computerized Chassis & T-Stem Alignment (৳3,500)</option>
+                  <option value="Slipper Clutch & Heavy-Duty D.I.D Chain Setup">Slipper Clutch & Heavy-Duty D.I.D Chain Setup (৳4,800)</option>
+                  <option value="Pre-Touring 60-Point Highway Safety Overhaul">Pre-Touring 60-Point Highway Safety Overhaul (৳3,200)</option>
+                  <option value="SmartXonnect, Wiring & Digital Meter Diagnostics">SmartXonnect, Wiring & Digital Meter Diagnostics (৳2,500)</option>
+                  <option value="9H Nano-Ceramic Shield & Detailing">9H Nano-Ceramic Shield & Detailing (৳8,500)</option>
+                  <option value="Fairing Dent Repair, Laser Paint & Decals">Fairing Dent Repair, Laser Paint & Decals (৳9,500)</option>
+                  <option value="Express 50-Point & Motul 300V Oil Matrix">Express 50-Point & Motul 300V Oil Matrix (৳3,800)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bay Time Slot</label>
+                <select id="new-book-slot" class="form-select">
+                  <option value="Morning Slot (10:00 AM - 01:30 PM)">Morning Slot (10:00 AM - 01:30 PM)</option>
+                  <option value="Afternoon Slot (02:30 PM - 06:00 PM)">Afternoon Slot (02:30 PM - 06:00 PM)</option>
+                  <option value="Evening Slot (06:30 PM - 09:30 PM)">Evening Slot (06:30 PM - 09:30 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 18px;">
+              <span>+ ISSUE & CONFIRM VIP PASS</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==========================================================================
+           TAB 3: PARTS VAULT INVENTORY
+           ========================================================================== -->
+      <div class="tab-pane" id="tab-parts">
+        <div class="table-card" style="margin-bottom: 30px;">
+          <div class="table-header-bar">
+            <h3 style="font-size: 1.1rem; color: var(--accent-cyan);">// GENUINE PARTS INVENTORY & STOCK REGISTRY</h3>
+            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('admin-add-part-form').scrollIntoView({behavior:'smooth'})">
+              <span>+ ADD NEW COMPONENT</span>
+            </button>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>IMAGE</th>
+                <th>PART NAME & SKU</th>
+                <th>CATEGORY</th>
+                <th>BRAND</th>
+                <th>PRICE (BDT)</th>
+                <th>STOCK</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="parts-table-body">
+              <!-- Populated by admin.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Add Part Editor -->
+        <div class="editor-panel">
+          <h3 style="font-size: 1.1rem; margin-bottom: 16px; color: var(--accent-amber);">// REGISTER NEW GENUINE COMPONENT</h3>
+          <form id="admin-add-part-form">
+            
+            <!-- Image Selector & Live Preview Section -->
+            <div class="image-upload-section" style="background: var(--bg-dark); border: 1px dashed var(--border-card); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+              <label class="form-label" style="color: var(--accent-cyan); display: flex; align-items: center; gap: 8px;">
+                <span>🖼️ COMPONENT PHOTO / IMAGE OPTION</span>
+              </label>
+
+              <div style="display: grid; grid-template-columns: 140px 1fr; gap: 20px; align-items: center; margin-top: 12px;">
+                <!-- Live Preview Thumbnail -->
+                <div class="part-preview-wrap" style="width: 140px; height: 140px; border-radius: 10px; overflow: hidden; background: #000; border: 2px solid var(--accent-amber); display: flex; align-items: center; justify-content: center; position: relative;">
+                  <img id="new-part-preview-img" src="assets/parts_vault.jpg" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">
+                  <span style="position: absolute; bottom: 4px; left: 4px; background: rgba(0,0,0,0.8); font-size: 0.6rem; font-family: var(--font-telemetry); padding: 2px 6px; border-radius: 4px; color: var(--accent-cyan);">PREVIEW</span>
+                </div>
+
+                <!-- Image Input Options -->
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                  
+                  <!-- Option A: File Upload -->
+                  <div class="form-group">
+                    <label class="form-label" style="font-size: 0.7rem;">Option A: Upload Image File (PNG/JPG/WebP)</label>
+                    <input type="file" id="new-part-file-input" class="form-input" accept="image/*" style="padding: 8px;">
+                  </div>
+
+                  <!-- Option B: Image URL or Path -->
+                  <div class="form-group">
+                    <label class="form-label" style="font-size: 0.7rem;">Option B: Image URL or Asset Path</label>
+                    <input type="text" id="new-part-img-url" class="form-input" placeholder="e.g. assets/brembo_brakes.jpg or https://..." value="assets/parts_vault.jpg">
+                  </div>
+
+                  <!-- Quick Presets -->
+                  <div>
+                    <label class="form-label" style="font-size: 0.68rem; margin-bottom: 6px;">Quick Image Presets:</label>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                      <button type="button" class="btn btn-ghost btn-sm preset-img-btn" data-src="assets/akrapovic_exhaust.jpg">🔥 Akrapovič Exhaust</button>
+                      <button type="button" class="btn btn-ghost btn-sm preset-img-btn" data-src="assets/brembo_brakes.jpg">🛑 Brembo Brakes</button>
+                      <button type="button" class="btn btn-ghost btn-sm preset-img-btn" data-src="assets/parts_vault.jpg">📦 Performance Array</button>
+                      <button type="button" class="btn btn-ghost btn-sm preset-img-btn" data-src="assets/engine_tuning.jpg">⚙️ Engine / Dyno</button>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-grid-2col">
+              <div class="form-group">
+                <label class="form-label">Part Name</label>
+                <input type="text" id="new-part-name" class="form-input" placeholder="e.g. Brembo RCS 19 Corsa Corta Master Cylinder" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Brand</label>
+                <input type="text" id="new-part-brand" class="form-input" placeholder="e.g. Brembo / Akrapovič / Motul" required>
+              </div>
+            </div>
+
+            <div class="editor-grid-2col" style="margin-top: 14px;">
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select id="new-part-category" class="form-select">
+                  <option value="brakes">Brakes & Rotors</option>
+                  <option value="exhaust">Exhaust Systems</option>
+                  <option value="transmission">Drive Chains & Sprockets</option>
+                  <option value="fluids">Racing Fluids & Oils</option>
+                  <option value="engine">Engine & Suspension</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Fitment Compatibility</label>
+                <input type="text" id="new-part-compat" class="form-input" placeholder="e.g. Yamaha R15 / Kawasaki / Universal" required>
+              </div>
+            </div>
+
+            <div class="editor-grid-2col" style="margin-top: 14px;">
+              <div class="form-group">
+                <label class="form-label">Price (BDT)</label>
+                <input type="number" id="new-part-price" class="form-input" placeholder="e.g. 18500" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Stock Quantity</label>
+                <input type="number" id="new-part-stock" class="form-input" placeholder="e.g. 5" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 18px;">
+              <span>+ SAVE TO PARTS VAULT</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==========================================================================
+           TAB 4: MASTER WORKSHOP SERVICES MANAGER (MANUAL CRUD OPERATION)
+           ========================================================================== -->
+      <div class="tab-pane" id="tab-services">
+        
+        <!-- Active Services Registry Table -->
+        <div class="table-card" style="margin-bottom: 30px;">
+          <div class="table-header-bar">
+            <div>
+              <h3 style="font-size: 1.1rem; color: var(--accent-cyan);">// MASTER WORKSHOP SERVICES REGISTRY</h3>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">Add, edit prices, or remove services. Synchronizes live with public website & booking dropdowns.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('admin-add-service-form').scrollIntoView({behavior:'smooth'})">
+              <span>+ ADD NEW SERVICE</span>
+            </button>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>SERVICE NAME</th>
+                <th>CATEGORY BADGE</th>
+                <th>STARTING PRICE (BDT)</th>
+                <th>KEY SPECIFICATIONS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="services-table-body">
+              <!-- Populated dynamically by admin.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Add New Master Service Form -->
+        <div class="editor-panel">
+          <h3 style="font-size: 1.1rem; margin-bottom: 16px; color: var(--accent-amber);">// ADD NEW WORKSHOP SERVICE (MANUAL OPERATION)</h3>
+          <form id="admin-add-service-form">
+            <div class="editor-grid-2col">
+              <div class="form-group">
+                <label class="form-label">Service Title / Name</label>
+                <input type="text" id="new-srv-name" class="form-input" placeholder="e.g. Stage 4 Big-Bore Kit & Port-Matching" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category Badge Tag</label>
+                <input type="text" id="new-srv-badge" class="form-input" placeholder="e.g. RACING SPEC / STAGE 4 / CUSTOM TUNING" required>
+              </div>
+            </div>
+
+            <div class="editor-grid-2col" style="margin-top: 14px;">
+              <div class="form-group">
+                <label class="form-label">Service Icon / Emoji</label>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                  <input type="text" id="new-srv-icon" class="form-input" value="⚙️" style="width: 80px; text-align: center; font-size: 1.4rem;" required>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="⚙️">⚙️</button>
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="💻">💻</button>
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="🔧">🔧</button>
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="🛑">🛑</button>
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="🧪">🧪</button>
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="📐">📐</button>
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="⛓️">⛓️</button>
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="🛣️">🛣️</button>
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="⚡">⚡</button>
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="✨">✨</button>
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="🎨">🎨</button>
+                    <button type="button" class="btn btn-ghost btn-sm srv-icon-pick" data-icon="🛢️">🛢️</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Starting Labour & Material Price (BDT ৳)</label>
+                <input type="number" id="new-srv-price" class="form-input" placeholder="e.g. 22500" required>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 14px;">
+              <label class="form-label">Engineering Description</label>
+              <textarea id="new-srv-desc" class="form-textarea" rows="2" placeholder="Explain the technical procedure, parts involved, and precision standards..." required></textarea>
+            </div>
+
+            <div class="editor-grid-2col" style="margin-top: 14px;">
+              <div class="form-group">
+                <label class="form-label">Key Specification #1</label>
+                <input type="text" id="new-srv-spec1" class="form-input" placeholder="e.g. Dyno-Tuned Air-Fuel Ratio (AFR)" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Key Specification #2</label>
+                <input type="text" id="new-srv-spec2" class="form-input" placeholder="e.g. 100% Genuine Japanese Gasket Set" required>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 14px;">
+              <label class="form-label">Key Specification #3 (Warranty / Turnaround)</label>
+              <input type="text" id="new-srv-spec3" class="form-input" placeholder="e.g. 6-Month / 5,000 KM Warranty Included" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 18px;">
+              <span>+ PUBLISH MASTER SERVICE TO PUBLIC SITE</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==========================================================================
+           TAB 5: ANALYTICS & DATABASE BACKUP
+           ========================================================================== -->
+      <div class="tab-pane" id="tab-analytics">
+        <div class="editor-panel" style="margin-bottom: 24px;">
+          <h3 style="font-size: 1.1rem; margin-bottom: 12px; color: var(--accent-green);">// WORKSHOP EFFICIENCY METRICS</h3>
+          <p style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; margin-bottom: 20px;">
+            M S Motors BD operations are synchronized locally with auto-fallback. You can export complete snapshots of all workshop bays, rider booking tickets, and parts registry at any time.
+          </p>
+
+          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <button class="btn btn-primary" id="export-data-btn">
+              <span>💾 EXPORT DATABASE (.JSON)</span>
+            </button>
+            <button class="btn btn-danger" id="reset-factory-btn">
+              <span>🔄 RESTORE FACTORY DEFAULTS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Master Admin Controller -->
+  <script src="admin.js"></script>
+</body>
+</html>
